@@ -3,7 +3,7 @@
 set -euo pipefail
 ulimit -s 262144
 export LEAN_NUM_THREADS=1
-for file in Ft/*.lean Ft.lean Challenge.lean Solution.lean; do
+for file in Ft/*.lean *.lean; do
   module=${file%.lean}
   module=${module//\//.}
   echo "Checking $module"

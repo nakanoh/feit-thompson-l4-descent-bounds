@@ -53,7 +53,7 @@ jobs:
           lake exe cache get "${mods[@]}"
 
       - name: Build with warnings as errors
-        run: lake --wfail build Ft Challenge Solution
+        run: lake --wfail build Challenge Solution
 
       - name: Replay each proof module with leanchecker
         run: lake env bash scripts/replay.sh

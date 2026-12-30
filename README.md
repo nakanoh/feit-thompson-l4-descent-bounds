@@ -87,7 +87,7 @@ set -euo pipefail
 sha256sum -c SHA256SUMS
 python3 scripts/verify.py
 lake exe cache get
-lake --wfail build Ft Challenge Solution
+lake --wfail build Challenge Solution
 lake env bash scripts/replay.sh
 python3 scripts/targets.py | lake env lean --stdin
 ulimit -s 262144
