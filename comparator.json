@@ -5,7 +5,13 @@
     "FeitThompsonL4.theoremA",
     "FeitThompsonL4.theoremB",
     "FeitThompsonL4.centralDivisor",
-    "FeitThompsonL4.theoremC"
+    "FeitThompsonL4.theoremC",
+    "FeitThompsonL4.positiveDepth",
+    "FeitThompsonL4.theoremD",
+    "FeitThompsonL4.sharpExponent",
+    "FeitThompsonL4.smallCandidates",
+    "FeitThompsonL4.smallDepth",
+    "FeitThompsonL4.commonPrime"
   ],
   "permitted_axioms": [
     "propext",

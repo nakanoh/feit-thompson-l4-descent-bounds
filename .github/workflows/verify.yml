@@ -16,7 +16,7 @@ jobs:
       LEAN_NUM_THREADS: "2"
     steps:
       - name: Check out source
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
         with:
           persist-credentials: false
 

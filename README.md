@@ -28,6 +28,27 @@ are over the reals.
 * **Central divisor** (`FeitThompsonL4.centralDivisor`). When $y_0=0$ and
   $n\ge3$, the divisor is $|y_{\lfloor n/2\rfloor+1}-y_{\lfloor(n-1)/2\rfloor}|$.
   At $n=2$, the proof in `Ft.Descent` uses a direct factorization.
+* **Depth refinement** (`positiveDepth`). At a nonzero stop,
+  $(p-1)^{(p-9/2)^{s-1}}\le q < k^{r_s}$, where $r_1=p-4$ and
+  $r_{j+1}=p-3-1/r_j$. The order and range of these exponents are
+  proved in `FT.depthIncreasing` and `FT.depthExponent_bounds`.
+* **D** (`theoremD`, `sharpExponent`). For $p=7$ the sequence starting
+  at $28,-4,7$ gives arbitrarily large integer arguments with a nonzero
+  stop and $1/8<G<6$. Any fixed positive increase in the exponent fails
+  somewhere arbitrarily far along this sequence. This leaves both the
+  prime-argument optimum and the best constant open.
+* **Small interval** (`smallCandidates`, `smallDepth`). With both primes and
+  $q<2p^2$, the candidates $1\le k<q$ are exactly the multiples $2pm$
+  within range satisfying the reciprocal divisibility test. Their paths
+  have $n=2$, hence depth one.
+* **Common factors** (`commonPrime`). If a prime $\ell$ divides both sums,
+  then $2pq\mid\ell-1$ and the bounds in A and B apply to $\ell$ in
+  their respective ranges.
+
+These short names use the namespace `FeitThompsonL4`.
+`FT.quotient` identifies $P_p(q)$ with the integer cast of the natural
+quotient in the upstream definition. `FT.zeroPower` gives $k^\lambda<q$
+from the negative gap.
 
 ## Reading the proof
 

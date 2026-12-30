@@ -41,7 +41,7 @@ status:
     prime, integer q > p and 1 <= k < q. All three concern the divisor
     1+kq of the geometric sum of length p. The central difference is
     used at reverse index n >= 3. At n = 2 a direct factorization applies.
-
+    Theorem D is about integer arguments. Section 6 addresses the small prime interval and common prime factors.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -50,6 +50,12 @@ status:
     - declaration: "FeitThompsonL4.theoremB"
     - declaration: "FeitThompsonL4.centralDivisor"
     - declaration: "FeitThompsonL4.theoremC"
+    - declaration: "FeitThompsonL4.positiveDepth"
+    - declaration: "FeitThompsonL4.theoremD"
+    - declaration: "FeitThompsonL4.sharpExponent"
+    - declaration: "FeitThompsonL4.smallCandidates"
+    - declaration: "FeitThompsonL4.smallDepth"
+    - declaration: "FeitThompsonL4.commonPrime"
 
 automation:
   methods:
@@ -94,6 +100,30 @@ alignment:
       status: "proved"
     - source: "C. Existence, classification of every stopped path and the excluded gap interval."
       lean: "FeitThompsonL4.theoremC"
+      module: "Solution"
+      status: "proved"
+    - source: "C. Depth-specific upper and lower bounds at a nonzero stop."
+      lean: "FeitThompsonL4.positiveDepth"
+      module: "Solution"
+      status: "proved"
+    - source: "D. Positive stops with bounded gap at arbitrarily large integer arguments."
+      lean: "FeitThompsonL4.theoremD"
+      module: "Solution"
+      status: "proved"
+    - source: "D. No fixed positive addition to the exponent works for all positive stops."
+      lean: "FeitThompsonL4.sharpExponent"
+      module: "Solution"
+      status: "proved"
+    - source: "Section 6. Exact test for the small prime interval."
+      lean: "FeitThompsonL4.smallCandidates"
+      module: "Solution"
+      status: "proved"
+    - source: "Section 6. Depth one throughout the small prime interval."
+      lean: "FeitThompsonL4.smallDepth"
+      module: "Solution"
+      status: "proved"
+    - source: "Section 6. Bounds and congruence for a common prime factor."
+      lean: "FeitThompsonL4.commonPrime"
       module: "Solution"
       status: "proved"
 
