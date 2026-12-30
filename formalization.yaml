@@ -1,0 +1,100 @@
+version: "v0.4"
+
+project:
+  name: "Explicit divisor bounds from signed descent"
+  description: >-
+    A uniform lower bound for divisors 1+kq of the prime-index geometric
+    sum at q, a second bound below twice the square, and a classification
+    by the terminal value of signed descent.
+  authors: ["Hirofumi Nakano"]
+  responsible_maintainers: ["Hirofumi Nakano"]
+  license: "Apache-2.0"
+  repository: "https://github.com/nakanoh/feit-thompson-l4-descent-bounds"
+
+repository:
+  role: "substantive-development"
+  url: "https://github.com/nakanoh/feit-thompson-l4-descent-bounds"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11A05", "11A07", "11B37"]
+
+sources:
+  - title: "FeitThompsonPrimeConjecture.feit_thompson_primes"
+    type: "formalization"
+    id: "google-deepmind/formal-conjectures@d3dbc6f0a6e87ee69238d653b045db30ca5a6c63"
+    location: "https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/Wikipedia/FeitThompsonPrimeConjecture.lean"
+    commit: "d3dbc6f0a6e87ee69238d653b045db30ca5a6c63"
+    path: "FormalConjectures/Wikipedia/FeitThompsonPrimeConjecture.lean"
+    relationship: "background"
+    note: "The conjecture asks for nondivisibility of two entire sums. It is outside the scope of these bounds."
+    license: "Apache-2.0"
+  - title: "L4-Pilot-03, FeitThompson, signed descent and divisor bounds"
+    type: "research note"
+    location: "FC-scout-l4-pilot03-feitthompson-20261230.zip, accepted/FeitThompson/proof.md"
+    relationship: "adapts"
+    note: "Archive SHA256 134a6feb06363497c73f4295567752a5d1ee338c91404bb3b662e6f7ead38966"
+
+status:
+  scope: >-
+    Theorems A and B require primes 7 <= p < q. Theorem C requires p
+    prime, integer q > p and 1 <= k < q. All three concern the divisor
+    1+kq of the geometric sum of length p. The central difference is
+    used at reverse index n >= 3. At n = 2 a direct factorization applies.
+
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "FeitThompsonL4.theoremA"
+    - declaration: "FeitThompsonL4.theoremB"
+    - declaration: "FeitThompsonL4.centralDivisor"
+    - declaration: "FeitThompsonL4.theoremC"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6"]
+      framework: "Codex"
+      tool_setup: "Lean 4.36.0, Mathlib v4.36.0, leanchecker and Lake comparator"
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "cloud Linux environment"
+      prompting_notes: "Check all assumptions of the signed descent argument and make the constants explicit."
+  spend_usd: "not tracked"
+  notes: "SELF-CONTAINED / EXPLICIT. The proofs use Lean and Mathlib alone."
+
+fidelity:
+  divergences: >-
+    Positive integer parameters are naturals. Divisibility uses integers.
+    Signed paths run backwards with n = s+1. The positive estimate uses a
+    propagated product inequality. A lower bound on k gives B directly.
+    The reference and solution share a proved library of auxiliary lemmas.
+
+review:
+  status: "agent-reviewed"
+  reviewers: []
+  notes: "No independent human review is claimed."
+
+alignment:
+  namespace: "FeitThompsonL4"
+  statements:
+    - source: "A. The exponential improvement for all prime arguments."
+      lean: "FeitThompsonL4.theoremA"
+      module: "Solution"
+      status: "proved"
+    - source: "B. Both strict bounds below twice the square."
+      lean: "FeitThompsonL4.theoremB"
+      module: "Solution"
+      status: "proved"
+    - source: "Section 3. The reflected central difference for n at least three."
+      lean: "FeitThompsonL4.centralDivisor"
+      module: "Solution"
+      status: "proved"
+    - source: "C. Existence, classification of every stopped path and the excluded gap interval."
+      lean: "FeitThompsonL4.theoremC"
+      module: "Solution"
+      status: "proved"
+
+acknowledgements: "The Lean and Mathlib communities and the Formal Conjectures authors."

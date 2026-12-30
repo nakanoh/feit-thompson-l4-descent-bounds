@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "FeitThompsonL4.theoremA",
+    "FeitThompsonL4.theoremB",
+    "FeitThompsonL4.centralDivisor",
+    "FeitThompsonL4.theoremC"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
